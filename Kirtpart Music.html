@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kirtpart Music</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg: #070b12;
+      --panel: #0e1624;
+      --panel-2: #131f33;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --border: rgba(56, 189, 248, 0.28);
+      --glow: rgba(56, 189, 248, 0.45);
+      --text: #e6f1ff;
+      --muted: #8aa4c2;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(14, 165, 233, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(56, 189, 248, 0.10), transparent 40%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .glass-panel {
+      background: linear-gradient(180deg, rgba(14, 22, 36, 0.96), rgba(7, 11, 18, 0.98));
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 32px rgba(2, 132, 199, 0.14);
+    }
+
+    .glow-border {
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+    .glow-border:hover, .glow-border:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.28);
+    }
+
+    .btn-blue {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #04101c;
+      font-weight: 700;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+      transition: all 0.2s ease;
+    }
+    .btn-blue:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.55);
+      transform: translateY(-1px);
+    }
+    .btn-blue:active {
+      transform: scale(0.98);
+    }
+
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #38bdf8;
+      color: #04101c;
+      font-size: 9px;
+      margin-left: 5px;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+      vertical-align: middle;
+    }
+
+    .bottom-nav {
+      background: rgba(7, 11, 18, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(56, 189, 248, 0.22);
+    }
+
+    .plus-btn {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #04101c;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
+      border: 2px solid #7dd3fc;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #070b12; }
+    ::-webkit-scrollbar-thumb { background: #1e3a5f; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #38bdf8; }
+
+    #toast-container {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 90%;
+      max-width: 390px;
+      pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto;
+      background: #0e1624;
+      border: 1px solid #38bdf8;
+      color: #e6f1ff;
+      padding: 10px 16px;
+      border-radius: 14px;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: fadeIn 0.2s ease-out;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Notification Container (replaces alert/confirm) -->
+  <div id="toast-container"></div>
+
+  <!-- =========================================================
+       VIEW 1: SPLASH SCREEN
+  ========================================================== -->
+  <section id="view-splash" class="min-h-screen w-full flex flex-col items-center justify-center p-6 text-center hidden fade-in">
+    <div class="glass-panel rounded-3xl p-8 sm:p-10 max-w-md w-full flex flex-col items-center">
+      <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl overflow-hidden border-2 border-sky-400/50 shadow-[0_0_32px_rgba(56,189,248,0.4)] mb-6 bg-[#0e1624] flex items-center justify-center">
+        <img
+          src="https://i.postimg.cc/mgRHhtB9/1798444130243.png"
+          alt="Kirtpart Music Logo"
+          class="w-full h-full object-cover"
+          onerror="this.src='https://placehold.co/200x200/0e1624/38bdf8?text=Kirtpart'"
+        />
+      </div>
+
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-3">
+        Kirtpart <span class="text-sky-400">Music</span>
+      </h1>
+
+      <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-8 max-w-xs">
+        Kirtpart Music is a music streaming platform where people can search for music or share songs with each other.
+        <br /><br />
+        <span class="text-slate-300 font-medium">Are you ready to start?</span>
+      </p>
+
+      <button id="btn-ready-start" class="btn-blue w-full py-3.5 px-6 rounded-2xl text-sm sm:text-base tracking-wide cursor-pointer">
+        Ready to start now
+      </button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 2: LOGIN PAGE
+  ========================================================== -->
+  <section id="view-login" class="min-h-screen w-full flex flex-col items-center justify-center p-5 hidden fade-in">
+    <div class="glass-panel rounded-3xl p-7 sm:p-8 max-w-md w-full">
+      <div class="flex flex-col items-center mb-6">
+        <img
+          src="https://i.postimg.cc/mgRHhtB9/1798444130243.png"
+          alt="Kirtpart Logo"
+          class="w-16 h-16 rounded-2xl border border-sky-400/40 shadow-[0_0_20px_rgba(56,189,248,0.3)] mb-4 object-cover"
+          onerror="this.src='https://placehold.co/120x120/0e1624/38bdf8?text=KP'"
+        />
+        <h2 class="text-xl font-bold text-white">Welcome Back</h2>
+        <p class="text-xs text-slate-400 text-center mt-2 leading-relaxed">
+          It seems you haven't logged into your account.Please log in or register an account.
+        </p>
+      </div>
+
+      <form id="form-login" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-sky-300 mb-1.5">Username or Email</label>
+          <input
+            type="text"
+            id="login-username"
+            placeholder="Enter your username or email"
+            required
+            class="w-full bg-[#131f33] text-white placeholder-slate-500 rounded-xl px-4 py-3 text-sm glow-border outline-none"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-sky-300 mb-1.5">Password</label>
+          <input
+            type="password"
+            id="login-password"
+            placeholder="Enter password"
+            required
+            class="w-full bg-[#131f33] text-white placeholder-slate-500 rounded-xl px-4 py-3 text-sm glow-border outline-none"
+          />
+        </div>
+        <button type="submit" class="btn-blue w-full py-3 rounded-xl text-sm mt-2 cursor-pointer">
+          Login
+        </button>
+      </form>
+
+      <div class="mt-6 text-center">
+        <button id="link-to-register" class="text-xs text-sky-400 hover:text-sky-300 transition underline underline-offset-4 cursor-pointer">
+          Don't have an account? Click here
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 3: REGISTER PAGE (Email + REAL Firebase Google/Facebook)
+  ========================================================== -->
+  <section id="view-register" class="min-h-screen w-full flex flex-col items-center justify-center p-5 hidden fade-in">
+    <div class="glass-panel rounded-3xl p-7 sm:p-8 max-w-md w-full">
+      <div class="flex flex-col items-center mb-5">
+        <img
+          src="https://i.postimg.cc/mgRHhtB9/1798444130243.png"
+          alt="Kirtpart Logo"
+          class="w-14 h-14 rounded-2xl border border-sky-400/40 mb-3 object-cover"
+          onerror="this.src='https://placehold.co/120x120/0e1624/38bdf8?text=KP'"
+        />
+        <h2 class="text-xl font-bold text-white">Create Account</h2>
+        <p class="text-xs text-slate-400 mt-1">Sign up with Email, Google, or Facebook</p>
+      </div>
+
+      <!-- Real Firebase Popup Auth Notice -->
+      <div id="firebase-config-notice" class="mb-4 bg-sky-500/10 border border-sky-400/30 rounded-xl p-3 text-[11px] text-sky-200 leading-relaxed">
+        <i class="fa-solid fa-circle-info text-sky-400 mr-1"></i>
+        <strong>Owner Setup:</strong> Real Google/Facebook popup sign-in activates once you paste your Firebase project keys into <code class="text-sky-300">firebaseConfig</code> inside this file and enable Google &amp; Facebook providers in Firebase Console.
+      </div>
+
+      <!-- REAL Google & Facebook Sign-In Buttons -->
+      <div class="grid grid-cols-2 gap-3 mb-5">
+        <button type="button" id="btn-auth-google" class="flex items-center justify-center gap-2 bg-[#131f33] hover:bg-[#1a2942] border border-sky-500/30 rounded-xl py-2.5 text-xs font-semibold text-white transition cursor-pointer">
+          <i class="fa-brands fa-google text-sky-400"></i> Google
+        </button>
+        <button type="button" id="btn-auth-facebook" class="flex items-center justify-center gap-2 bg-[#131f33] hover:bg-[#1a2942] border border-sky-500/30 rounded-xl py-2.5 text-xs font-semibold text-white transition cursor-pointer">
+          <i class="fa-brands fa-facebook text-blue-400"></i> Facebook
+        </button>
+      </div>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div class="h-px bg-slate-700 flex-1"></div>
+        <span class="text-[11px] uppercase tracking-wider text-slate-500">Or with Email</span>
+        <div class="h-px bg-slate-700 flex-1"></div>
+      </div>
+
+      <form id="form-register" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-medium text-sky-300 mb-1">Username</label>
+          <input
+            type="text"
+            id="reg-username"
+            placeholder="Choose a unique username"
+            required
+            class="w-full bg-[#131f33] text-white placeholder-slate-500 rounded-xl px-4 py-2.5 text-sm glow-border outline-none"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-sky-300 mb-1">Email</label>
+          <input
+            type="email"
+            id="reg-email"
+            placeholder="you@example.com"
+            required
+            class="w-full bg-[#131f33] text-white placeholder-slate-500 rounded-xl px-4 py-2.5 text-sm glow-border outline-none"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-sky-300 mb-1">Password</label>
+          <input
+            type="password"
+            id="reg-password"
+            placeholder="Create a password"
+            required
+            class="w-full bg-[#131f33] text-white placeholder-slate-500 rounded-xl px-4 py-2.5 text-sm glow-border outline-none"
+          />
+        </div>
+        <button type="submit" class="btn-blue w-full py-3 rounded-xl text-sm mt-2 cursor-pointer">
+          Sign Up &amp; Enter
+        </button>
+      </form>
+
+      <div class="mt-5 text-center">
+        <button id="link-to-login" class="text-xs text-slate-400 hover:text-sky-400 transition cursor-pointer">
+          Already have an account? <span class="text-sky-400 underline underline-offset-4">Login</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN APP SHELL (HOME, SEARCH/TAGS, UPLOAD +, PROFILE)
+  ========================================================== -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col pb-24">
+    <!-- Top Header Bar -->
+    <header class="sticky top-0 z-40 bg-[#070b12]/90 backdrop-blur-md border-b border-sky-500/20 px-4 py-3">
+      <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+        <!-- Brand Logo -->
+        <button id="header-logo-btn" class="flex items-center gap-2.5 shrink-0 cursor-pointer">
+          <img
+            src="https://i.postimg.cc/mgRHhtB9/1798444130243.png"
+            alt="Kirtpart Music"
+            class="w-9 h-9 rounded-xl border border-sky-400/40 object-cover shadow-[0_0_12px_rgba(56,189,248,0.3)]"
+            onerror="this.src='https://placehold.co/80x80/0e1624/38bdf8?text=KP'"
+          />
+          <span class="font-extrabold text-base tracking-tight text-white hidden sm:inline">
+            Kirtpart <span class="text-sky-400">Music</span>
+          </span>
+        </button>
+
+        <!-- Search by Tag Bar -->
+        <div class="flex-1 max-w-md relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-sky-400/70 text-xs"></i>
+          <input
+            type="text"
+            id="global-tag-search"
+            placeholder="Search music by tag..."
+            class="w-full bg-[#0e1624] text-white placeholder-slate-500 rounded-full pl-9 pr-4 py-2 text-xs sm:text-sm glow-border outline-none"
+          />
+        </div>
+
+        <!-- Quick Admin Link -->
+        <a
+          href="admin_kirtpartmusic.html"
+          title="Open Admin Console"
+          class="w-9 h-9 rounded-xl bg-[#0e1624] border border-sky-500/25 hover:border-sky-400 text-sky-400 flex items-center justify-center shrink-0 transition"
+        >
+          <i class="fa-solid fa-shield-halved text-sm"></i>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Content -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-4 pt-5">
+
+      <!-- SUB-VIEW: HOME / LOBBY -->
+      <section id="subview-home" class="fade-in">
+        <!-- Tag Filter Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-4" id="tag-filter-pills">
+          <button class="tag-pill active bg-sky-400 text-[#04101c] font-semibold text-xs px-3.5 py-1.5 rounded-full shrink-0 cursor-pointer" data-tag="all">All</button>
+          <button class="tag-pill bg-[#0e1624] text-slate-300 border border-sky-500/25 text-xs px-3.5 py-1.5 rounded-full shrink-0 cursor-pointer" data-tag="lofi">#lofi</button>
+          <button class="tag-pill bg-[#0e1624] text-slate-300 border border-sky-500/25 text-xs px-3.5 py-1.5 rounded-full shrink-0 cursor-pointer" data-tag="electronic">#electronic</button>
+          <button class="tag-pill bg-[#0e1624] text-slate-300 border border-sky-500/25 text-xs px-3.5 py-1.5 rounded-full shrink-0 cursor-pointer" data-tag="chill">#chill</button>
+          <button class="tag-pill bg-[#0e1624] text-slate-300 border border-sky-500/25 text-xs px-3.5 py-1.5 rounded-full shrink-0 cursor-pointer" data-tag="remix">#remix</button>
+          <button class="tag-pill bg-[#0e1624] text-slate-300 border border-sky-500/25 text-xs px-3.5 py-1.5 rounded-full shrink-0 cursor-pointer" data-tag="viet">#viet</button>
+        </div>
+
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-fire text-sky-400"></i> Music Feed
+          </h2>
+          <span id="feed-count-label" class="text-xs text-slate-400">0 tracks</span>
+        </div>
+
+        <!-- Feed Grid (starts COMPLETELY EMPTY with zero demo videos) -->
+        <div id="home-feed-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Small Footer with Admin Link -->
+        <footer class="mt-12 pt-5 border-t border-sky-500/15 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 pb-4">
+          <span>© Kirtpart Music Platform</span>
+          <a href="#adminkirtpartmusicconnect" id="footer-admin-link" class="text-sky-400/80 hover:text-sky-300 transition">
+            Admin Panel (#adminkirtpartmusicconnect)
+          </a>
+        </footer>
+      </section>
+
+      <!-- SUB-VIEW: DEDICATED POST BRANCH (#post/<id>) -->
+      <section id="subview-post" class="hidden fade-in">
+        <button id="btn-back-home" class="mb-4 inline-flex items-center gap-2 text-xs font-semibold text-sky-400 hover:text-sky-300 bg-[#0e1624] border border-sky-500/25 px-3.5 py-2 rounded-xl cursor-pointer">
+          <i class="fa-solid fa-arrow-left"></i> Back to Home
+        </button>
+
+        <div id="post-detail-container" class="glass-panel rounded-3xl overflow-hidden">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- SUB-VIEW: PROFILE -->
+      <section id="subview-profile" class="hidden fade-in">
+        <div class="glass-panel rounded-3xl overflow-hidden mb-6">
+          <!-- Banner -->
+          <div class="relative h-36 sm:h-48 w-full bg-[#131f33]">
+            <img
+              id="profile-banner-img"
+              src="https://placehold.co/900x300/0e1624/38bdf8?text=Kirtpart+Music"
+              alt="Banner"
+              class="w-full h-full object-cover"
+              onerror="this.src='https://placehold.co/900x300/0e1624/38bdf8?text=Kirtpart+Music'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#070b12] via-transparent to-transparent"></div>
+          </div>
+
+          <div class="px-5 sm:px-7 pb-6 -mt-12 relative z-10">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div class="flex items-end gap-4">
+                <img
+                  id="profile-avatar-img"
+                  src="https://placehold.co/150x150/0e1624/38bdf8?text=U"
+                  alt="Avatar"
+                  class="w-24 h-24 rounded-2xl border-4 border-[#070b12] shadow-[0_0_20px_rgba(56,189,248,0.4)] object-cover bg-[#0e1624]"
+                  onerror="this.src='https://placehold.co/150x150/0e1624/38bdf8?text=U'"
+                />
+                <div class="pb-1">
+                  <h2 id="profile-display-name" class="text-xl font-extrabold text-white flex items-center">
+                    User
+                  </h2>
+                  <p id="profile-username-label" class="text-xs text-sky-400 font-medium">@username</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <div class="bg-[#131f33] border border-sky-500/25 rounded-2xl px-4 py-2 text-center">
+                  <div id="profile-followers-count" class="text-base font-extrabold text-white">0</div>
+                  <div class="text-[10px] uppercase tracking-wider text-slate-400">Followers</div>
+                </div>
+                <div class="bg-[#131f33] border border-sky-500/25 rounded-2xl px-4 py-2 text-center">
+                  <div id="profile-posts-count" class="text-base font-extrabold text-white">0</div>
+                  <div class="text-[10px] uppercase tracking-wider text-slate-400">Tracks</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Edit Profile Form -->
+            <div class="mt-6 pt-5 border-t border-sky-500/15">
+              <h3 class="text-xs uppercase tracking-wider text-sky-400 font-bold mb-3">Edit Profile</h3>
+              <form id="form-edit-profile" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-1">Display Name</label>
+                  <input type="text" id="edit-display-name" class="w-full bg-[#131f33] text-white rounded-xl px-3 py-2 text-xs glow-border outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-1">Avatar URL</label>
+                  <input type="text" id="edit-avatar-url" placeholder="https://..." class="w-full bg-[#131f33] text-white rounded-xl px-3 py-2 text-xs glow-border outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-1">Banner / Wallpaper URL</label>
+                  <input type="text" id="edit-banner-url" placeholder="https://..." class="w-full bg-[#131f33] text-white rounded-xl px-3 py-2 text-xs glow-border outline-none" />
+                </div>
+                <div class="sm:col-span-3 flex justify-end mt-1">
+                  <button type="submit" class="btn-blue px-5 py-2 rounded-xl text-xs cursor-pointer">
+                    Save Changes
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- User's Own Uploaded Posts -->
+        <div class="mb-6">
+          <h3 class="text-base font-bold text-white mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-compact-disc text-sky-400"></i> My Uploaded Tracks
+          </h3>
+          <div id="profile-posts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Logout Button -->
+        <div class="mt-8 mb-4 flex flex-col items-center gap-3">
+          <button
+            id="btn-logout"
+            class="w-full max-w-sm bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 font-bold py-3 rounded-2xl text-sm flex items-center justify-center gap-2 transition cursor-pointer"
+          >
+            <i class="fa-solid fa-right-from-bracket"></i> Log Out of Account
+          </button>
+          <a href="admin_kirtpartmusic.html" class="text-xs text-slate-500 hover:text-sky-400 transition">
+            Open Admin Console (admin_kirtpartmusic.html)
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed TikTok-Style Bottom Navigation Bar (Home, Search/Tags, +, Profile) -->
+    <nav class="bottom-nav fixed bottom-0 left-0 right-0 z-50 px-2 py-2.5">
+      <div class="max-w-lg mx-auto flex items-center justify-around">
+        <button class="nav-btn flex flex-col items-center gap-1 px-4 py-1 text-sky-400 cursor-pointer" data-nav="home">
+          <i class="fa-solid fa-house text-lg"></i>
+          <span class="text-[10px] font-semibold">Home</span>
+        </button>
+
+        <button class="nav-btn flex flex-col items-center gap-1 px-4 py-1 text-slate-400 hover:text-sky-300 cursor-pointer" data-nav="search">
+          <i class="fa-solid fa-magnifying-glass text-lg"></i>
+          <span class="text-[10px] font-semibold">Search/Tags</span>
+        </button>
+
+        <button id="btn-open-upload" class="plus-btn w-12 h-9 rounded-xl flex items-center justify-center -mt-1 cursor-pointer" title="Upload Music/Video">
+          <i class="fa-solid fa-plus text-lg"></i>
+        </button>
+
+        <button class="nav-btn flex flex-col items-center gap-1 px-4 py-1 text-slate-400 hover:text-sky-300 cursor-pointer" data-nav="profile">
+          <i class="fa-solid fa-user text-lg"></i>
+          <span class="text-[10px] font-semibold">Profile</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- =========================================================
+       MODAL: UPLOAD MUSIC / VIDEO (+)
+  ========================================================== -->
+  <div id="modal-upload" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="glass-panel rounded-3xl p-6 max-w-md w-full max-h-[92vh] overflow-y-auto fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-cloud-arrow-up text-sky-400"></i> Upload Track / Video
+        </h3>
+        <button id="btn-close-upload" class="w-8 h-8 rounded-full bg-[#131f33] text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Simulated Library Permission Prompt -->
+      <div id="upload-perm-step" class="text-center py-6 space-y-4">
+        <div class="w-16 h-16 rounded-2xl bg-sky-500/15 border border-sky-400/40 text-sky-400 flex items-center justify-center mx-auto text-2xl">
+          <i class="fa-solid fa-photo-film"></i>
+        </div>
+        <div>
+          <h4 class="text-sm font-bold text-white">Library Access Required</h4>
+          <p class="text-xs text-slate-400 mt-1">Allow Kirtpart Music to access your audio &amp; video library to upload your track.</p>
+        </div>
+        <button id="btn-grant-perm" class="btn-blue px-6 py-2.5 rounded-xl text-xs cursor-pointer">
+          Allow Library Access
+        </button>
+      </div>
+
+      <!-- Upload Form -->
+      <form id="form-upload" class="space-y-3.5 hidden">
+        <div>
+          <label class="block text-xs font-medium text-sky-300 mb-1">Select Local Audio or Video File</label>
+          <input
+            type="file"
+            id="upload-file"
+            accept="audio/*,video/*"
+            class="w-full bg-[#131f33] text-slate-300 rounded-xl px-3 py-2 text-xs glow-border file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-sky-400 file:text-[#04101c] cursor-pointer"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-sky-300 mb-1">Or Paste Direct Media URL (MP3 / MP4)</label>
+          <input
+            type="url"
+            id="upload-url"
+            placeholder="https://example.com/song.mp3"
+            class="w-full bg-[#131f33] text-white rounded-xl px-3.5 py-2.5 text-sm glow-border outline-none"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-sky-300 mb-1">Title</label>
+          <input type="text" id="upload-title" placeholder="Track or video title" required class="w-full bg-[#131f33] text-white rounded-xl px-3.5 py-2.5 text-sm glow-border outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-sky-300 mb-1">Tags (comma-separated)</label>
+          <input type="text" id="upload-tags" placeholder="e.g. lofi, chill, remix" required class="w-full bg-[#131f33] text-white rounded-xl px-3.5 py-2.5 text-sm glow-border outline-none" />
+        </div>
+        <button type="submit" class="btn-blue w-full py-3 rounded-xl text-sm mt-2 cursor-pointer">
+          Publish Track
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN SCRIPT (ES MODULE WITH FIREBASE v10 AUTH + FIRESTORE)
+  ========================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      FacebookAuthProvider,
+      signInWithPopup,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    /**
+     * =========================================================
+     * FIREBASE CONFIGURATION (OWNER SETUP)
+     * Paste your Firebase project keys below and enable
+     * Google & Facebook sign-in providers in Firebase Console
+     * to activate REAL popup authentication + Firestore sync.
+     * =========================================================
+     */
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const isFirebaseConfigured = firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY";
+    let fbAuth = null;
+    let fbDb = null;
+
+    if (isFirebaseConfigured) {
+      try {
+        const fbApp = initializeApp(firebaseConfig);
+        fbAuth = getAuth(fbApp);
+        fbDb = getFirestore(fbApp);
+        const notice = document.getElementById('firebase-config-notice');
+        if (notice) notice.classList.add('hidden');
+      } catch (err) {
+        console.error("Firebase init error:", err);
+      }
+    }
+
+    // Storage Keys
+    const DB_USERS_KEY = 'kirtpart_users';
+    const DB_POSTS_KEY = 'kirtpart_posts';
+    const DB_SESSION_KEY = 'kirtpart_session';
+
+    // Temporary in-memory map for ObjectURLs uploaded during this session
+    const sessionMediaUrls = {};
+
+    // Ensure kirtpart_posts starts COMPLETELY EMPTY ([]) with ZERO demo videos
+    if (!localStorage.getItem(DB_POSTS_KEY)) {
+      localStorage.setItem(DB_POSTS_KEY, JSON.stringify([]));
+    }
+    if (!localStorage.getItem(DB_USERS_KEY)) {
+      localStorage.setItem(DB_USERS_KEY, JSON.stringify([]));
+    }
+
+    // Toast helper (No alert/confirm)
+    function showToast(msg, isError = false) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      if (isError) toast.style.borderColor = '#fb7185';
+      toast.innerHTML = `<i class="fa-solid ${isError ? 'fa-circle-exclamation text-rose-400' : 'fa-circle-check text-sky-400'}"></i><span>${msg}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 250);
+      }, 3200);
+    }
+
+    // Copy to clipboard (iFrame safe)
+    function copyText(text) {
+      const el = document.createElement('textarea');
+      el.value = text;
+      document.body.appendChild(el);
+      el.select();
+      try {
+        document.execCommand('copy');
+        showToast('Link copied to clipboard!');
+      } catch (e) {
+        showToast('Could not copy link', true);
+      }
+      document.body.removeChild(el);
+    }
+
+    // Database helpers
+    function getUsers() {
+      try { return JSON.parse(localStorage.getItem(DB_USERS_KEY)) || []; } catch { return []; }
+    }
+    function saveUsers(users) {
+      localStorage.setItem(DB_USERS_KEY, JSON.stringify(users));
+    }
+    function getPosts() {
+      try { return JSON.parse(localStorage.getItem(DB_POSTS_KEY)) || []; } catch { return []; }
+    }
+    function savePosts(posts) {
+      localStorage.setItem(DB_POSTS_KEY, JSON.stringify(posts));
+    }
+    function getSession() {
+      return localStorage.getItem(DB_SESSION_KEY);
+    }
+    function setSession(username) {
+      if (username) localStorage.setItem(DB_SESSION_KEY, username);
+      else localStorage.removeItem(DB_SESSION_KEY);
+    }
+    function getCurrentUser() {
+      const u = getSession();
+      if (!u) return null;
+      return getUsers().find(user => user.username.toLowerCase() === u.toLowerCase()) || null;
+    }
+
+    function fmtNum(n) {
+      if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
+      if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
+      return String(n);
+    }
+
+    function getBadgeHTML(username) {
+      const u = getUsers().find(x => x.username.toLowerCase() === username.toLowerCase());
+      return (u && u.verified) ? `<span class="verified-badge" title="Verified"><i class="fa-solid fa-check"></i></span>` : '';
+    }
+
+    // View Routing
+    const views = {
+      splash: document.getElementById('view-splash'),
+      login: document.getElementById('view-login'),
+      register: document.getElementById('view-register'),
+      app: document.getElementById('app-shell')
+    };
+
+    const subviews = {
+      home: document.getElementById('subview-home'),
+      post: document.getElementById('subview-post'),
+      profile: document.getElementById('subview-profile')
+    };
+
+    function showTopView(name) {
+      Object.values(views).forEach(el => el.classList.add('hidden'));
+      views[name].classList.remove('hidden');
+    }
+
+    function showSubView(name) {
+      Object.values(subviews).forEach(el => el.classList.add('hidden'));
+      subviews[name].classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.nav === name;
+        btn.classList.toggle('text-sky-400', isActive);
+        btn.classList.toggle('text-slate-400', !isActive);
+      });
+    }
+
+    function handleHashRoute() {
+      const hash = window.location.hash || '';
+      if (hash === '#adminkirtpartmusicconnect') {
+        window.location.href = 'admin_kirtpartmusic.html';
+        return;
+      }
+
+      const user = getCurrentUser();
+      if (hash.startsWith('#post/')) {
+        const postId = hash.replace('#post/', '').trim();
+        if (user) {
+          showTopView('app');
+          openPostDetail(postId);
+          return;
+        }
+      }
+
+      // Auto-login: skip splash/login if session exists
+      if (user) {
+        showTopView('app');
+        showSubView('home');
+        renderHomeFeed();
+      } else {
+        showTopView('splash');
+      }
+    }
+
+    // Home Feed Render (Zero initial videos!)
+    let activeTagFilter = 'all';
+    function renderHomeFeed() {
+      const query = document.getElementById('global-tag-search').value.trim().toLowerCase().replace(/^#/, '');
+      const posts = getPosts().slice().sort((a, b) => b.createdAt - a.createdAt);
+      const users = getUsers();
+
+      const filtered = posts.filter(p => {
+        const matchesPill = activeTagFilter === 'all' || p.tags.some(t => t.toLowerCase() === activeTagFilter);
+        const matchesSearch = !query ||
+          p.tags.some(t => t.toLowerCase().includes(query)) ||
+          p.title.toLowerCase().includes(query) ||
+          p.author.toLowerCase().includes(query);
+        return matchesPill && matchesSearch;
+      });
+
+      document.getElementById('feed-count-label').textContent = `${filtered.length} track${filtered.length === 1 ? '' : 's'}`;
+      const grid = document.getElementById('home-feed-grid');
+
+      if (posts.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full glass-panel rounded-3xl py-16 px-6 text-center flex flex-col items-center">
+            <div class="w-16 h-16 rounded-2xl bg-sky-500/15 border border-sky-400/35 text-sky-400 flex items-center justify-center text-2xl mb-4">
+              <i class="fa-solid fa-music"></i>
+            </div>
+            <h3 class="text-base font-bold text-white mb-1">No music uploaded yet. Tap + to share the first track!</h3>
+            <p class="text-xs text-slate-400 max-w-xs">Upload audio or video files and add tags so others can discover your music.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 glass-panel rounded-3xl text-slate-400 text-sm">No tracks match this tag search.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const authorObj = users.find(u => u.username === p.author) || { displayName: p.author, verified: false };
+        return `
+          <article onclick="window.navigateToPost('${p.id}')" class="glass-panel rounded-2xl overflow-hidden cursor-pointer glow-border flex flex-col">
+            <div class="relative aspect-video bg-[#131f33] overflow-hidden">
+              <img src="${p.cover || 'https://placehold.co/600x360/0e1624/38bdf8?text=Track'}" alt="${p.title}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x360/0e1624/38bdf8?text=Track'" />
+              <div class="absolute bottom-2 right-2 bg-black/75 backdrop-blur text-sky-400 text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
+                <i class="fa-solid ${p.mediaType === 'video' ? 'fa-video' : 'fa-music'}"></i> ${p.mediaType.toUpperCase()}
+              </div>
+            </div>
+            <div class="p-3.5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold text-white text-sm line-clamp-1">${p.title}</h3>
+                <p class="text-xs text-slate-400 mt-1 flex items-center">
+                  ${authorObj.displayName} ${authorObj.verified ? '<span class="verified-badge"><i class="fa-solid fa-check"></i></span>' : ''}
+                </p>
+                <div class="flex flex-wrap gap-1.5 mt-2">
+                  ${p.tags.slice(0, 3).map(t => `<span class="text-[10px] bg-sky-500/15 text-sky-300 border border-sky-500/25 px-2 py-0.5 rounded-full">#${t}</span>`).join('')}
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-slate-400 mt-3 pt-2.5 border-t border-sky-500/10">
+                <span><i class="fa-solid fa-eye text-sky-400/80 mr-1"></i>${fmtNum(p.views)}</span>
+                <span><i class="fa-solid fa-heart text-rose-400/80 mr-1"></i>${fmtNum(p.likes)}</span>
+                <span><i class="fa-solid fa-comment text-sky-400/80 mr-1"></i>${p.comments.length}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    window.navigateToPost = function(postId) {
+      window.location.hash = `#post/${postId}`;
+    };
+
+    // Dedicated Post Branch View (#post/<id>)
+    function openPostDetail(postId) {
+      const posts = getPosts();
+      const post = posts.find(p => p.id === postId);
+      if (!post) {
+        showToast('Track not found', true);
+        window.location.hash = '';
+        return;
+      }
+
+      post.views += 1;
+      savePosts(posts);
+
+      const user = getCurrentUser();
+      const authorObj = getUsers().find(u => u.username === post.author) || { displayName: post.author, verified: false };
+      const isLiked = user && post.likedBy.includes(user.username);
+      const mediaSrc = sessionMediaUrls[post.id] || post.mediaUrl;
+      const postLink = `${window.location.origin}${window.location.pathname}#post/${post.id}`;
+
+      showSubView('post');
+      const container = document.getElementById('post-detail-container');
+
+      let playerHTML = '';
+      if (mediaSrc && post.mediaType === 'video') {
+        playerHTML = `<video controls class="w-full max-h-96 bg-black" src="${mediaSrc}"></video>`;
+      } else if (mediaSrc && post.mediaType === 'audio') {
+        playerHTML = `
+          <div class="p-6 bg-gradient-to-b from-[#131f33] to-[#070b12] flex flex-col items-center">
+            <img src="${post.cover}" class="w-40 h-40 rounded-2xl object-cover shadow-[0_0_24px_rgba(56,189,248,0.3)] mb-5" onerror="this.src='https://placehold.co/300x300/0e1624/38bdf8?text=Track'" />
+            <audio controls class="w-full max-w-md" src="${mediaSrc}"></audio>
+          </div>
+        `;
+      } else {
+        playerHTML = `
+          <div class="relative aspect-video max-h-80 w-full bg-[#131f33] flex items-center justify-center overflow-hidden">
+            <img src="${post.cover}" class="w-full h-full object-cover opacity-75" onerror="this.src='https://placehold.co/600x360/0e1624/38bdf8?text=Track'" />
+            <div class="absolute inset-0 bg-black/45 flex flex-col items-center justify-center text-center p-4">
+              <div class="w-16 h-16 rounded-full bg-sky-400/20 border border-sky-400 text-sky-400 flex items-center justify-center text-2xl mb-2">
+                <i class="fa-solid fa-wave-square"></i>
+              </div>
+              <p class="text-xs text-sky-200">Audio/Video URL not attached or local file session ended.</p>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        ${playerHTML}
+        <div class="p-5 sm:p-7">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white">${post.title}</h2>
+              <p class="text-sm text-sky-400 mt-1 flex items-center font-medium">
+                ${authorObj.displayName} ${authorObj.verified ? '<span class="verified-badge"><i class="fa-solid fa-check"></i></span>' : ''}
+                <span class="text-slate-500 text-xs ml-2">@${post.author}</span>
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btn-toggle-like" class="px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 cursor-pointer transition ${isLiked ? 'bg-rose-500 text-white shadow-[0_0_14px_rgba(244,63,94,0.45)]' : 'bg-[#131f33] text-slate-200 border border-sky-500/25'}">
+                <i class="fa-solid fa-heart"></i> <span>${post.likes}</span>
+              </button>
+              <button id="btn-copy-post-link" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#131f33] text-sky-400 border border-sky-500/30 hover:border-sky-400 flex items-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-link"></i> Copy Link
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 mt-4">
+            ${post.tags.map(t => `<span class="text-xs bg-sky-500/15 text-sky-300 border border-sky-500/25 px-3 py-1 rounded-full">#${t}</span>`).join('')}
+            <span class="text-xs text-slate-400 ml-auto"><i class="fa-solid fa-eye text-sky-400 mr-1"></i> ${post.views} views</span>
+          </div>
+
+          <!-- Post ID bar -->
+          <div class="mt-4 bg-[#070b12] border border-sky-500/20 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-[11px] text-slate-400 font-mono">
+            <span class="truncate">#post/${post.id}</span>
+            <span class="text-sky-400 shrink-0">ID: ${post.id}</span>
+          </div>
+
+          <!-- Comments -->
+          <div class="mt-6 pt-5 border-t border-sky-500/15">
+            <h3 class="text-sm font-bold text-white mb-3">Comments (${post.comments.length})</h3>
+            <form id="form-add-comment" class="flex gap-2 mb-4">
+              <input type="text" id="comment-input" placeholder="Write a comment..." required class="flex-1 bg-[#131f33] text-white rounded-xl px-4 py-2.5 text-xs glow-border outline-none" />
+              <button type="submit" class="btn-blue px-4 py-2.5 rounded-xl text-xs cursor-pointer">Post</button>
+            </form>
+            <div class="space-y-2.5">
+              ${post.comments.length === 0 ? '<p class="text-xs text-slate-500">No comments yet. Start the conversation!</p>' : post.comments.map(c => `
+                <div class="bg-[#131f33]/70 border border-sky-500/15 rounded-xl p-3">
+                  <div class="text-xs font-bold text-sky-400 flex items-center">@${c.user} ${getBadgeHTML(c.user)}</div>
+                  <p class="text-xs text-slate-200 mt-1">${c.text}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('btn-copy-post-link').onclick = () => copyText(postLink);
+
+      document.getElementById('btn-toggle-like').onclick = () => {
+        const all = getPosts();
+        const target = all.find(x => x.id === post.id);
+        if (!target || !user) return;
+        const idx = target.likedBy.indexOf(user.username);
+        if (idx === -1) {
+          target.likedBy.push(user.username);
+          target.likes += 1;
+        } else {
+          target.likedBy.splice(idx, 1);
+          target.likes = Math.max(0, target.likes - 1);
+        }
+        savePosts(all);
+        openPostDetail(post.id);
+      };
+
+      document.getElementById('form-add-comment').onsubmit = (e) => {
+        e.preventDefault();
+        const text = document.getElementById('comment-input').value.trim();
+        if (!text || !user) return;
+        const all = getPosts();
+        const target = all.find(x => x.id === post.id);
+        if (!target) return;
+        target.comments.unshift({ user: user.username, text });
+        savePosts(all);
+        showToast('Comment posted!');
+        openPostDetail(post.id);
+      };
+    }
+
+    // Profile Render
+    function renderProfile() {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      document.getElementById('profile-banner-img').src = user.banner || 'https://placehold.co/900x300/0e1624/38bdf8?text=Kirtpart+Music';
+      document.getElementById('profile-avatar-img').src = user.avatar || `https://placehold.co/150x150/0e1624/38bdf8?text=${user.displayName.charAt(0).toUpperCase()}`;
+      document.getElementById('profile-display-name').innerHTML = `${user.displayName} ${user.verified ? '<span class="verified-badge"><i class="fa-solid fa-check"></i></span>' : ''}`;
+      document.getElementById('profile-username-label').textContent = `@${user.username}`;
+      document.getElementById('profile-followers-count').textContent = fmtNum(user.followers || 0);
+
+      document.getElementById('edit-display-name').value = user.displayName;
+      document.getElementById('edit-avatar-url').value = user.avatar || '';
+      document.getElementById('edit-banner-url').value = user.banner || '';
+
+      const myPosts = getPosts().filter(p => p.author === user.username).sort((a, b) => b.createdAt - a.createdAt);
+      document.getElementById('profile-posts-count').textContent = myPosts.length;
+
+      const grid = document.getElementById('profile-posts-grid');
+      if (myPosts.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-8 glass-panel rounded-2xl text-slate-400 text-xs">You haven't uploaded any music or videos yet. Tap + to publish!</div>`;
+        return;
+      }
+
+      grid.innerHTML = myPosts.map(p => `
+        <div class="glass-panel rounded-2xl overflow-hidden flex flex-col">
+          <div onclick="window.navigateToPost('${p.id}')" class="relative aspect-video bg-[#131f33] cursor-pointer">
+            <img src="${p.cover}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x360/0e1624/38bdf8?text=Track'" />
+          </div>
+          <div class="p-3 flex items-center justify-between gap-2">
+            <div onclick="window.navigateToPost('${p.id}')" class="min-w-0 cursor-pointer">
+              <div class="text-xs font-bold text-white truncate">${p.title}</div>
+              <div class="text-[10px] text-slate-400">${fmtNum(p.views)} views • ${fmtNum(p.likes)} likes</div>
+            </div>
+            <button onclick="window.deletePost('${p.id}')" class="bg-rose-500/15 hover:bg-rose-500/30 border border-rose-500/35 text-rose-300 text-[11px] font-bold px-2.5 py-1.5 rounded-lg shrink-0 cursor-pointer">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.deletePost = function(postId) {
+      const user = getCurrentUser();
+      if (!user) return;
+      savePosts(getPosts().filter(p => !(p.id === postId && p.author === user.username)));
+      showToast('Track deleted');
+      renderProfile();
+    };
+
+    // Real Firebase Google / Facebook Popup Sign-In
+    async function handleFirebaseOAuth(providerName) {
+      if (!isFirebaseConfigured || !fbAuth) {
+        showToast('Please paste your Firebase config in firebaseConfig to enable real Google/Facebook login.', true);
+        return;
+      }
+      try {
+        const provider = providerName === 'google' ? new GoogleAuthProvider() : new FacebookAuthProvider();
+        const result = await signInWithPopup(fbAuth, provider);
+        const fbUser = result.user;
+
+        const baseUsername = (fbUser.email ? fbUser.email.split('@')[0] : fbUser.uid.slice(0, 8)).toLowerCase().replace(/[^a-z0-9_]/g, '');
+        const users = getUsers();
+        let existing = users.find(u => u.username === baseUsername || (fbUser.email && u.email === fbUser.email));
+
+        if (!existing) {
+          existing = {
+            username: baseUsername,
+            email: fbUser.email || '',
+            password: '',
+            displayName: fbUser.displayName || baseUsername,
+            avatar: fbUser.photoURL || `https://placehold.co/150x150/0e1624/38bdf8?text=${baseUsername.charAt(0).toUpperCase()}`,
+            banner: 'https://placehold.co/900x300/0e1624/38bdf8?text=Kirtpart+Music',
+            followers: 0,
+            verified: false,
+            provider: providerName,
+            uid: fbUser.uid
+          };
+          users.push(existing);
+          saveUsers(users);
+        }
+
+        setSession(existing.username);
+        showToast(`Signed in with ${providerName.toUpperCase()}!`);
+        window.location.hash = '';
+        handleHashRoute();
+      } catch (err) {
+        showToast(err.message || `${providerName} sign-in cancelled or failed`, true);
+      }
+    }
+
+    document.getElementById('btn-auth-google').onclick = () => handleFirebaseOAuth('google');
+    document.getElementById('btn-auth-facebook').onclick = () => handleFirebaseOAuth('facebook');
+
+    // Splash / Auth Navigation
+    document.getElementById('btn-ready-start').onclick = () => showTopView('login');
+    document.getElementById('link-to-register').onclick = () => showTopView('register');
+    document.getElementById('link-to-login').onclick = () => showTopView('login');
+
+    // Local Login (Username or Email)
+    document.getElementById('form-login').onsubmit = (e) => {
+      e.preventDefault();
+      const id = document.getElementById('login-username').value.trim().toLowerCase();
+      const password = document.getElementById('login-password').value;
+      const user = getUsers().find(u =>
+        (u.username.toLowerCase() === id || (u.email && u.email.toLowerCase() === id)) &&
+        u.password === password
+      );
+      if (!user) {
+        showToast('Invalid username/email or password', true);
+        return;
+      }
+      setSession(user.username);
+      showToast(`Welcome back, ${user.displayName}!`);
+      window.location.hash = '';
+      handleHashRoute();
+    };
+
+    // Local Email Register
+    document.getElementById('form-register').onsubmit = (e) => {
+      e.preventDefault();
+      const username = document.getElementById('reg-username').value.trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const password = document.getElementById('reg-password').value;
+      const users = getUsers();
+
+      if (users.some(u => u.username === username)) {
+        showToast('Username already exists', true);
+        return;
+      }
+
+      const newUser = {
+        username,
+        email,
+        password,
+        displayName: username,
+        avatar: `https://placehold.co/150x150/0e1624/38bdf8?text=${username.charAt(0).toUpperCase()}`,
+        banner: 'https://placehold.co/900x300/0e1624/38bdf8?text=Kirtpart+Music',
+        followers: 0,
+        verified: false,
+        provider: 'email'
+      };
+      users.push(newUser);
+      saveUsers(users);
+      setSession(newUser.username);
+      showToast('Account created!');
+      window.location.hash = '';
+      handleHashRoute();
+    };
+
+    // App Navigation
+    document.getElementById('header-logo-btn').onclick = () => {
+      window.location.hash = '';
+      showSubView('home');
+      renderHomeFeed();
+    };
+    document.getElementById('btn-back-home').onclick = () => {
+      window.location.hash = '';
+      showSubView('home');
+      renderHomeFeed();
+    };
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.onclick = () => {
+        const target = btn.dataset.nav;
+        if (target === 'search') {
+          window.location.hash = '';
+          showSubView('home');
+          document.getElementById('global-tag-search').focus();
+          return;
+        }
+        window.location.hash = '';
+        showSubView(target);
+        if (target === 'home') renderHomeFeed();
+        if (target === 'profile') renderProfile();
+      };
+    });
+
+    // Search & Tag Pills
+    document.getElementById('global-tag-search').oninput = () => {
+      if (subviews.home.classList.contains('hidden')) showSubView('home');
+      renderHomeFeed();
+    };
+    document.querySelectorAll('.tag-pill').forEach(pill => {
+      pill.onclick = () => {
+        document.querySelectorAll('.tag-pill').forEach(p => {
+          p.className = 'tag-pill bg-[#0e1624] text-slate-300 border border-sky-500/25 text-xs px-3.5 py-1.5 rounded-full shrink-0 cursor-pointer';
+        });
+        pill.className = 'tag-pill active bg-sky-400 text-[#04101c] font-semibold text-xs px-3.5 py-1.5 rounded-full shrink-0 cursor-pointer';
+        activeTagFilter = pill.dataset.tag;
+        renderHomeFeed();
+      };
+    });
+
+    // Profile Edit & Logout
+    document.getElementById('form-edit-profile').onsubmit = (e) => {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
+      const users = getUsers();
+      const idx = users.findIndex(u => u.username === user.username);
+      if (idx === -1) return;
+      users[idx].displayName = document.getElementById('edit-display-name').value.trim() || user.username;
+      users[idx].avatar = document.getElementById('edit-avatar-url').value.trim();
+      users[idx].banner = document.getElementById('edit-banner-url').value.trim();
+      saveUsers(users);
+      showToast('Profile updated!');
+      renderProfile();
+    };
+
+    document.getElementById('btn-logout').onclick = async () => {
+      if (fbAuth) {
+        try { await signOut(fbAuth); } catch {}
+      }
+      setSession(null);
+      window.location.hash = '';
+      showTopView('login');
+      showToast('Logged out successfully');
+    };
+
+    // Upload Modal
+    const modalUpload = document.getElementById('modal-upload');
+    document.getElementById('btn-open-upload').onclick = () => {
+      document.getElementById('upload-perm-step').classList.remove('hidden');
+      document.getElementById('form-upload').classList.add('hidden');
+      modalUpload.classList.remove('hidden');
+    };
+    document.getElementById('btn-close-upload').onclick = () => modalUpload.classList.add('hidden');
+    document.getElementById('btn-grant-perm').onclick = () => {
+      document.getElementById('upload-perm-step').classList.add('hidden');
+      document.getElementById('form-upload').classList.remove('hidden');
+    };
+
+    document.getElementById('form-upload').onsubmit = async (e) => {
+      e.preventDefault();
+      const user = getCurrentUser();
+      if (!user) return;
+
+      const file = document.getElementById('upload-file').files[0];
+      const mediaUrlInput = document.getElementById('upload-url').value.trim();
+      const title = document.getElementById('upload-title').value.trim();
+      const tags = document.getElementById('upload-tags').value
+        .split(',')
+        .map(t => t.trim().toLowerCase().replace(/^#/, ''))
+        .filter(Boolean);
+
+      const postId = 'kp-' + Date.now().toString(36);
+      let mediaType = 'audio';
+      let mediaUrl = mediaUrlInput;
+
+      if (file) {
+        mediaType = file.type.startsWith('video') ? 'video' : 'audio';
+        sessionMediaUrls[postId] = URL.createObjectURL(file);
+      } else if (mediaUrlInput.match(/\.(mp4|webm|ogg)$/i)) {
+        mediaType = 'video';
+      }
+
+      const newPost = {
+        id: postId,
+        author: user.username,
+        title,
+        tags: tags.length ? tags : ['music'],
+        mediaType,
+        mediaUrl,
+        cover: `https://placehold.co/600x360/0e1624/38bdf8?text=${encodeURIComponent(title.slice(0, 18))}`,
+        views: 0,
+        likes: 0,
+        likedBy: [],
+        comments: [],
+        createdAt: Date.now()
+      };
+
+      const posts = getPosts();
+      posts.unshift(newPost);
+      savePosts(posts);
+
+      // Optional Firestore sync when firebaseConfig is filled in
+      if (isFirebaseConfigured && fbDb) {
+        try {
+          await setDoc(doc(fbDb, 'kirtpart_posts', postId), newPost);
+        } catch (err) {
+          console.warn('Firestore sync skipped:', err);
+        }
+      }
+
+      e.target.reset();
+      modalUpload.classList.add('hidden');
+      showToast('Track published to Kirtpart Music!');
+      showSubView('home');
+      renderHomeFeed();
+    };
+
+    // Init
+    window.addEventListener('hashchange', handleHashRoute);
+    handleHashRoute();
+  </script>
+</body>
+</html>
